@@ -1,14 +1,4 @@
 services:
-  rabbitmq:
-    container_name: rabbitmq
-    image: rabbitmq:3-management
-    ports:
-      - "5672:5672"
-      - "15672:15672"
-    networks:
-      - sia_net
-    restart: always
-
   perwalian-db:
     container_name: ms-perwalian-db
     image: postgres:15
@@ -30,7 +20,6 @@ services:
     image: perwalian-service:1.0
     depends_on:
       - perwalian-db
-      - rabbitmq
     volumes:
       - .:/app
     environment:
@@ -46,7 +35,6 @@ services:
       - "8004:8000"
     depends_on:
       - perwalian-service
-      - rabbitmq
     volumes:
       - ./gateway:/app
     networks:
